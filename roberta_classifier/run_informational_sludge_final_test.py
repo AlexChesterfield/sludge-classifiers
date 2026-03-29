@@ -1,7 +1,8 @@
 """
-I1 Final Test Set Evaluation: Informational Sludge Baseline Winner
-===================================================================
-This script trains the baseline winner model on the held-out test set.
+Informational Sludge: Final Test Set Evaluation
+================================================
+This script trains RoBERTa-base on the full training pool and evaluates
+once on the held-out test set.
 
 Configuration:
 - Model: RoBERTa-base
@@ -60,7 +61,7 @@ torch.manual_seed(RANDOM_SEED)
 np.random.seed(RANDOM_SEED)
 
 print("="*80)
-print("I1 FINAL TEST EVALUATION: INFORMATIONAL SLUDGE BASELINE")
+print("INFORMATIONAL SLUDGE: FINAL TEST EVALUATION")
 print("="*80)
 print(f"\nConfiguration:")
 print(f"  Model: {MODEL_NAME}")
@@ -243,7 +244,7 @@ class_report = classification_report(y_true, y_pred, target_names=['Negative', '
 
 # Print results
 print("\n" + "="*80)
-print("I1 (INFORMATIONAL SLUDGE BASELINE) - FINAL TEST RESULTS")
+print("INFORMATIONAL SLUDGE - FINAL TEST RESULTS")
 print("="*80)
 print(f"\nTest Set: {len(test_dataset)} samples ({test_pos} positive, {test_neg} negative)")
 print(f"\nPrimary Metrics:")
@@ -265,9 +266,9 @@ print(class_report)
 
 # Prepare results dictionary
 results = {
-    'experiment': 'I1_final_test_evaluation',
+    'experiment': 'informational_sludge_final_test_evaluation',
     'classifier': 'Informational Sludge',
-    'description': 'Baseline winner evaluated on held-out test set',
+    'description': 'RoBERTa-base evaluated on held-out test set',
     'model': MODEL_NAME,
     'hyperparameters': {
         'learning_rate': LEARNING_RATE,
@@ -356,7 +357,7 @@ if device.type == "mps":
     torch.mps.empty_cache()
 
 print("\n" + "="*80)
-print("I1 EVALUATION COMPLETE")
+print("INFORMATIONAL SLUDGE EVALUATION COMPLETE")
 print("="*80)
 print(f"\nFinal Test Results:")
 print(f"  MCC: {mcc:.4f}")

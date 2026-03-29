@@ -244,7 +244,7 @@ def main():
     else:
         print(
             f"WARNING: RoBERTa CI file not found at:\n  {SML_CI_PATH}\n"
-            "Run SML Classifier_v2/compute_bootstrap_ci.py first for full comparison tables."
+            "Run ../roberta_classifier/compute_bootstrap_ci.py first for full comparison tables."
         )
 
     write_markdown_report(output, roberta_ci)
@@ -317,7 +317,7 @@ def write_markdown_report(llm_output, roberta_ci):
         return f"| {metric:<9} | {rob_str:<30} | {fmt(ci[gpt_key], metric):<30} | {fmt(ci[cla_key], metric):<30} |"
 
     report = f"""\
-# Bootstrap Confidence Intervals — LLM Zero-Shot Classifiers
+# Bootstrap Confidence Intervals — LLM Few-Shot Classifiers
 
 Generated: {meta['generated'][:10]}
 Method: Stratified percentile bootstrap, {meta['n_bootstrap_iterations']} iterations,
