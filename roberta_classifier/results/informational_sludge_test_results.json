@@ -1,0 +1,62 @@
+{
+  "experiment": "I1_final_test_evaluation",
+  "classifier": "Informational Sludge",
+  "description": "Baseline winner evaluated on held-out test set",
+  "model": "roberta-base",
+  "hyperparameters": {
+    "learning_rate": 2e-05,
+    "batch_size": 8,
+    "num_epochs": 4,
+    "max_length": 512,
+    "random_seed": 42,
+    "early_stopping": false,
+    "class_weighted": true
+  },
+  "data": {
+    "total_samples": 971,
+    "train_size": 825,
+    "test_size": 146,
+    "train_positive": 133,
+    "train_negative": 692,
+    "train_positive_rate": 0.16121212121212122,
+    "test_positive": 24,
+    "test_negative": 122,
+    "test_positive_rate": 0.1643835616438356
+  },
+  "class_weights": {
+    "class_0": 0.5960982658959537,
+    "class_1": 3.101503759398496
+  },
+  "training": {
+    "final_loss": 0.5125357253620257
+  },
+  "test_metrics": {
+    "mcc": 0.6206378587389434,
+    "f1": 0.6666666666666666,
+    "precision": 0.7777777777777778,
+    "recall": 0.5833333333333334,
+    "accuracy": 0.9041095890410958,
+    "roc_auc": 0.9105191256830601,
+    "pr_auc": 0.7380317981845825
+  },
+  "confusion_matrix": {
+    "tn": 118,
+    "fp": 4,
+    "fn": 10,
+    "tp": 14,
+    "matrix": [
+      [
+        118,
+        4
+      ],
+      [
+        10,
+        14
+      ]
+    ]
+  },
+  "classification_report": "              precision    recall  f1-score   support\n\n    Negative       0.92      0.97      0.94       122\n    Positive       0.78      0.58      0.67        24\n\n    accuracy                           0.90       146\n   macro avg       0.85      0.78      0.81       146\nweighted avg       0.90      0.90      0.90       146\n",
+  "device": "mps",
+  "timestamp": "2026-01-28T15:56:04.155113",
+  "note": "Test set evaluated ONLY ONCE at the end - no data leakage"
+}

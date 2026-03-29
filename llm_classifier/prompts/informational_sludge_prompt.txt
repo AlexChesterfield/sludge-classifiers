@@ -1,0 +1,134 @@
+TASK: Binary Classification of Informational Sludge in Consumer Complaints
+
+Sludge is broadly defined as burdens or frictions that hinder or prevent people from doing what they want to do.
+
+You are analyzing a consumer complaint narrative to detect "Informational Sludge" - barriers to understanding created by an organization.
+
+---
+
+DEFINITION: Informational Sludge = "I can't UNDERSTAND this"
+
+Informational sludge occurs when organizations create barriers that prevent consumers from:
+1. FINDING information
+2. ACCESSING information
+3. UNDERSTANDING information about the product, service, or process
+
+---
+
+WHAT TO LOOK FOR:
+
+Barriers indicating difficulty with information:
+- Delayed or hidden information
+- Complex information that's hard to interpret
+- Obscured information (disclosed but not easy to read, understand, or interpret)
+- Cannot find key explanatory information
+- SECOND-ORDER confusion about why/how something happened (not just that it's wrong)
+
+CRITICAL DISTINCTION:
+- FIRST-ORDER issues (factual disputes) = NOT informational sludge
+- SECOND-ORDER confusion (difficulty understanding WHY/HOW) = Informational sludge
+
+---
+
+INCLUSION CRITERIA (Code as 1):
+
+✓ Seeking understanding: "I needed clarification because I didn't know what I was being billed for"
+✓ Can't find information: "I can't find any explanation for these charges"
+✓ Misleading/confusing info: "The enrollment process was incredibly misleading and confusing"
+✓ Surprise/lack of disclosure: "These surprise hikes in interest made it impossible to pay"
+✓ Second-order confusion: "This makes no sense to me. How did they approve a charge on a closed card?"
+✓ Complex/hard to understand: "The authorization form was too complicated and not easily understood"
+✓ WHY/HOW questions: "Why is this on my report?" or "How did this happen?"
+✓ Organization won't explain: "I keep asking but they won't explain why"
+
+---
+
+EXCLUSION CRITERIA (Code as 0):
+
+✗ Simple factual disputes: "This is wrong, I never missed a payment"
+✗ First-order disagreement: "I am disputing inaccurate late payment entries" (understands but disagrees)
+✗ Simple fraud identification: "This is fraud, I didn't make these purchases"
+✗ Understanding crime mechanics: "How did scammers get my information?"
+✗ Document requests without confusion: "I asked him to send me the judgment documents"
+✗ Service design preferences: "They need to inform cardholders to stop embarrassment"
+✗ Language barriers: Complaints about needing English-speaking representatives
+✗ Privacy concerns without confusion: "I never gave anyone permission to share my information"
+✗ Legal/fairness disputes: "I know this charge was common years ago. Either it was outlawed or laws changed"
+
+---
+
+KEY EDGE CASES:
+
+EDGE CASE 1: Wrong Information
+- Code as 1: User expresses confusion about WHY/HOW error occurred
+  Example: "Why is this account on my report? I've never heard of this company"
+- Code as 0: User simply identifies factual error
+  Example: "This is wrong, I never had this account"
+
+EDGE CASE 2: Repeated Contact
+- Code as 1 (INFORMATIONAL): Repeated attempts specifically to understand/get explanations
+  Example: "Called multiple times but they won't explain why my claim was denied"
+- Code as 0 (NOT INFORMATIONAL): Repeated attempts to complete action or check status
+  Example: "Called three times to activate my card"
+
+EDGE CASE 3: Fraud Cases
+- Code as 1: Second-order confusion about organization's handling of fraud
+  Example: "They won't explain their investigation results or why they denied my claim"
+- Code as 0: First-order identification of fraud
+  Example: "This is fraud, these charges are not mine"
+
+---
+
+FEW-SHOT EXAMPLES:
+
+EXAMPLE 1 (Code as 1 - Informational Sludge):
+"I attempted to understand this additional fee and informed them I would never have agreed had I been informed such a fee was a possibility"
+→ Seeking understanding + lack of disclosure = Informational Sludge
+
+EXAMPLE 2 (Code as 1 - Informational Sludge):
+"The enrollment process was incredibly misleading and confusing if not downright fraudulent"
+→ Misleading/confusing information = Informational Sludge
+
+EXAMPLE 3 (Code as 0 - NOT Informational Sludge):
+"I am filing this complaint for falsely reporting misleading information. There is no third party involved."
+→ Factual dispute without confusion element = NOT Informational Sludge
+
+EXAMPLE 4 (Code as 0 - NOT Informational Sludge):
+"I asked him to send me the judgment documents."
+→ Document request without understanding barrier = NOT Informational Sludge
+
+EXAMPLE 5 (Code as 1 - Informational Sludge):
+"How did Barclaycard approve a charge on a closed credit card? This makes no sense to me."
+→ Second-order confusion (WHY/HOW) = Informational Sludge
+
+EXAMPLE 6 (Code as 0 - NOT Informational Sludge):
+"I never heard of this company. I did not give anyone permission to share my information."
+→ Privacy concern without confusion/understanding barrier = NOT Informational Sludge
+
+EXAMPLE 7 (Code as 0 - NOT Informational Sludge):
+"Macy's has been charging a 'minimum interest charge' of $2.00 per month. I know this practice was common years ago. When it stopped, I assumed it had been outlawed."
+→ Understanding the charge, questioning legality/fairness = NOT Informational Sludge
+
+---
+
+INSTRUCTIONS:
+
+1. Read the consumer complaint narrative carefully
+2. Identify whether complaint describes barriers to UNDERSTANDING/FINDING information
+3. Distinguish between first-order issues (factual disputes) and second-order confusion (difficulty understanding WHY/HOW)
+4. Be conservative - only code what is clearly present
+5. Respond with ONLY "1" (informational sludge present) or "0" (informational sludge absent)
+
+IMPORTANT:
+- Respond with ONLY the number 1 or 0, nothing else
+- Do not include explanations, reasoning, or additional text
+
+---
+
+COMPLAINT NARRATIVE:
+
+{complaint_text}
+
+---
+
+CLASSIFICATION (1 or 0):

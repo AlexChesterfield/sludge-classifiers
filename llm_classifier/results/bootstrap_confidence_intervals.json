@@ -1,0 +1,147 @@
+{
+  "claude_informational": {
+    "mcc": {
+      "point_estimate": 0.5458,
+      "ci_lower": 0.4329,
+      "ci_upper": 0.654,
+      "ci_width": 0.221
+    },
+    "f1": {
+      "point_estimate": 0.6027,
+      "ci_lower": 0.5185,
+      "ci_upper": 0.6957,
+      "ci_width": 0.1772
+    },
+    "precision": {
+      "point_estimate": 0.449,
+      "ci_lower": 0.3692,
+      "ci_upper": 0.5476,
+      "ci_width": 0.1784
+    },
+    "recall": {
+      "point_estimate": 0.9167,
+      "ci_lower": 0.7917,
+      "ci_upper": 1.0,
+      "ci_width": 0.2083
+    },
+    "accuracy": {
+      "point_estimate": 0.8014,
+      "ci_lower": 0.7396,
+      "ci_upper": 0.863,
+      "ci_width": 0.1235
+    }
+  },
+  "gpt52_informational": {
+    "mcc": {
+      "point_estimate": 0.7056,
+      "ci_lower": 0.552,
+      "ci_upper": 0.8504,
+      "ci_width": 0.2984
+    },
+    "f1": {
+      "point_estimate": 0.7547,
+      "ci_lower": 0.6296,
+      "ci_upper": 0.875,
+      "ci_width": 0.2454
+    },
+    "precision": {
+      "point_estimate": 0.6897,
+      "ci_lower": 0.5625,
+      "ci_upper": 0.8462,
+      "ci_width": 0.2837
+    },
+    "recall": {
+      "point_estimate": 0.8333,
+      "ci_lower": 0.6667,
+      "ci_upper": 0.9583,
+      "ci_width": 0.2917
+    },
+    "accuracy": {
+      "point_estimate": 0.911,
+      "ci_lower": 0.863,
+      "ci_upper": 0.9589,
+      "ci_width": 0.0959
+    }
+  },
+  "claude_process": {
+    "mcc": {
+      "point_estimate": 0.7661,
+      "ci_lower": 0.6482,
+      "ci_upper": 0.8735,
+      "ci_width": 0.2253
+    },
+    "f1": {
+      "point_estimate": 0.8421,
+      "ci_lower": 0.7628,
+      "ci_upper": 0.9092,
+      "ci_width": 0.1464
+    },
+    "precision": {
+      "point_estimate": 0.8333,
+      "ci_lower": 0.7381,
+      "ci_upper": 0.9286,
+      "ci_width": 0.1905
+    },
+    "recall": {
+      "point_estimate": 0.8511,
+      "ci_lower": 0.7447,
+      "ci_upper": 0.9574,
+      "ci_width": 0.2128
+    },
+    "accuracy": {
+      "point_estimate": 0.8973,
+      "ci_lower": 0.8425,
+      "ci_upper": 0.9452,
+      "ci_width": 0.1027
+    }
+  },
+  "gpt52_process": {
+    "mcc": {
+      "point_estimate": 0.7963,
+      "ci_lower": 0.698,
+      "ci_upper": 0.8893,
+      "ci_width": 0.1913
+    },
+    "f1": {
+      "point_estimate": 0.8434,
+      "ci_lower": 0.7532,
+      "ci_upper": 0.9195,
+      "ci_width": 0.1663
+    },
+    "precision": {
+      "point_estimate": 0.9722,
+      "ci_lower": 0.909,
+      "ci_upper": 1.0,
+      "ci_width": 0.091
+    },
+    "recall": {
+      "point_estimate": 0.7447,
+      "ci_lower": 0.617,
+      "ci_upper": 0.8723,
+      "ci_width": 0.2553
+    },
+    "accuracy": {
+      "point_estimate": 0.911,
+      "ci_lower": 0.8699,
+      "ci_upper": 0.9521,
+      "ci_width": 0.0822
+    }
+  },
+  "metadata": {
+    "n_bootstrap_iterations": 1000,
+    "method": "stratified_percentile",
+    "ci_level": 0.95,
+    "random_seed": 42,
+    "n_samples_info": 146,
+    "n_positive_info": 24,
+    "n_samples_proc": 146,
+    "n_positive_proc": 47,
+    "models": {
+      "claude": "claude-sonnet-4-20250514 (Claude Sonnet 4.5)",
+      "gpt": "gpt-5.2 (used for both tasks)"
+    },
+    "data_source": "CORRECTED predictions \u2014 informational task re-run on correct test IDs (February 2026). See CORRECTED_final_metrics.json for details.",
+    "script": "compute_bootstrap_ci.py",
+    "generated": "2026-03-04T11:32:02.054110"
+  }
+}

@@ -1,0 +1,27 @@
+# Requirements for Sludge Classifiers (Chesterfield et al., 2026)
+# Tested on Python 3.10+ / macOS (Apple Silicon).
+#
+# Install all dependencies:
+#   pip install -r requirements.txt
+#
+# Two separate workflows are included:
+#   roberta_classifier/ — fine-tuning RoBERTa (needs torch, transformers, datasets)
+#   llm_classifier/     — LLM zero-shot evaluation (needs anthropic, openai)
+#
+# If you only need one workflow, install the relevant subset.
+
+# ── RoBERTa classifier ──────────────────────────────────────────────────────
+torch>=2.1.0
+transformers>=4.36.0
+datasets>=2.16.0
+scikit-learn>=1.3.0
+pandas>=2.1.0
+numpy>=1.26.0
+
+# ── LLM classifier ──────────────────────────────────────────────────────────
+anthropic>=0.34.0
+openai>=1.40.0
+python-dotenv>=1.0.0
+
+# ── Shared ──────────────────────────────────────────────────────────────────
+# (pandas and numpy already listed above)

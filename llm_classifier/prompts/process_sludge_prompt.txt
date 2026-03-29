@@ -1,0 +1,113 @@
+TASK: Binary Classification of Process Sludge in Consumer Complaints
+
+Sludge is broadly defined as burdens or frictions that hinder or prevent people from doing what they want to do.
+
+You are analyzing a consumer complaint narrative to detect "Process Sludge" - excessive or unjustified barriers to action created by an organization.
+
+---
+
+DEFINITION: Process Sludge = "I can't DO this"
+
+Process sludge occurs when organizations create barriers that prevent consumers from:
+1. DOING something (completing tasks, achieving goals)
+2. GETTING HELP (reaching the right person, receiving assistance)
+
+These barriers include both procedural steps AND human interactions needed to complete tasks.
+
+---
+
+WHAT TO LOOK FOR:
+
+Barriers indicating excessive burden:
+- Repetitive, unnecessary, or effortful steps
+- Excessive processes that exceed normal expectations
+- Difficulty reaching help (can't reach anyone, transferred to wrong person, repeated transfers)
+- Language indicating the process exceeded consumer's tolerance
+
+IMPORTANT: Anchor in the user's experience. If they report it as effortful or excessive, that's what matters.
+
+---
+
+INCLUSION CRITERIA (Code as 1):
+
+✓ Repetitive actions: "I have tried to cancel on several occasions"
+✓ Multiple steps/attempts: "After repeated attempts, I finally was able to speak to someone"
+✓ Excessive verification: "They try to ask me twenty questions to verify my identity"
+✓ Going in circles: "Every time they have someone different and I have to start over"
+✓ Roadblocks: "They come up with another roadblock"
+✓ Can't reach human: "I have never made it past an automated response"
+✓ Multiple transfers: "Had to keep getting transferred to different people"
+✓ Multiple communications with no response: "Sent three letters over two months with no reply"
+
+---
+
+EXCLUSION CRITERIA (Code as 0):
+
+✗ Generic dissatisfaction without burden: "I want to cancel the service"
+✗ Neutral statements: "I asked to talk to the manager"
+✗ Operational issues without burden indicators: "To date, nothing has been updated"
+✗ Single "no response" without effort indicators: "I never received a response"
+✗ Simple factual disputes: "This information is wrong"
+
+---
+
+KEY EDGE CASE: "No Response"
+
+A simple "they never responded" alone may NOT be sludge.
+
+Code as 1 ONLY when "no response" is combined with burden indicators:
+- Multiple/several/repeated communications sent
+- Time frame suggesting excessive wait (e.g., "no response after 3 months")
+- Language showing burden ("I keep calling but...")
+
+---
+
+FEW-SHOT EXAMPLES:
+
+EXAMPLE 1 (Code as 1 - Process Sludge):
+"I have tried to cancel my Macy's Card on several occasions."
+→ Repetitive attempts to complete action = Process Sludge
+
+EXAMPLE 2 (Code as 1 - Process Sludge):
+"I had to keep getting transferred to different people and telling the same story over each time."
+→ Multiple transfers + repetition = Process Sludge
+
+EXAMPLE 3 (Code as 0 - NOT Process Sludge):
+"As a dissatisfied consumer, it was in my best interest to cancel the service."
+→ Generic dissatisfaction, no burden indicators = NOT Process Sludge
+
+EXAMPLE 4 (Code as 0 - NOT Process Sludge):
+"I never received a response nor proof that they are doing proper investigation."
+→ No burden indicators (no mention of multiple attempts, excessive time, effort) = NOT Process Sludge
+
+EXAMPLE 5 (Code as 1 - Process Sludge):
+"Reaching out to them twice, I have never made it past an automated response."
+→ Multiple attempts + barrier to reaching human = Process Sludge
+
+EXAMPLE 6 (Code as 0 - NOT Process Sludge):
+"I asked if I could talk to the manager and was put onto XXXX XXXX."
+→ Neutral statement, no problem indicated = NOT Process Sludge
+
+---
+
+INSTRUCTIONS:
+
+1. Read the consumer complaint narrative carefully
+2. Look for barriers to DOING something or GETTING HELP
+3. Check for burden indicators (repetition, excessive steps, difficulty reaching help)
+4. Be conservative - only code what is clearly present
+5. Respond with ONLY "1" (process sludge present) or "0" (process sludge absent)
+
+IMPORTANT:
+- Respond with ONLY the number 1 or 0, nothing else
+- Do not include explanations, reasoning, or additional text
+
+---
+
+COMPLAINT NARRATIVE:
+
+{complaint_text}
+
+---
+
+CLASSIFICATION (1 or 0):

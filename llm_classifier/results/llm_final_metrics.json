@@ -1,0 +1,90 @@
+{
+  "note": "CORRECTED results as of February 2026. Two fixes applied: (1) Informational sludge was originally evaluated on the wrong test set (process_test_ids instead of informational_test_ids) — corrected by re-run on informational_test_ids. (2) Process sludge GPT predictions upgraded from GPT-4o to GPT-5.2 for consistency with informational task. Claude results are unchanged throughout.",
+  "prompt_version": "v3",
+  "random_seed": 42,
+  "models": {
+    "claude": "claude-sonnet-4-20250514 (Claude Sonnet 4.5)",
+    "gpt": "gpt-5.2 (used for both tasks)"
+  },
+  "process_sludge": {
+    "test_set": "process_test_ids.json",
+    "n_samples": 146,
+    "n_positive": 47,
+    "n_negative": 99,
+    "roberta_baseline": {
+      "mcc": 0.796,
+      "f1": 0.863,
+      "precision": 0.800,
+      "recall": 0.936,
+      "accuracy": 0.904,
+      "tp": 44, "tn": 88, "fp": 11, "fn": 3
+    },
+    "claude": {
+      "mcc": 0.7661,
+      "f1": 0.8421,
+      "precision": 0.8333,
+      "recall": 0.8511,
+      "accuracy": 0.8973,
+      "tp": 40, "tn": 91, "fp": 8, "fn": 7,
+      "gap_from_roberta_mcc": -0.0299
+    },
+    "gpt52": {
+      "mcc": 0.7963,
+      "f1": 0.8434,
+      "precision": 0.9722,
+      "recall": 0.7447,
+      "accuracy": 0.9110,
+      "tp": 35, "tn": 98, "fp": 1, "fn": 12,
+      "gap_from_roberta_mcc": 0.0003
+    },
+    "irr_claude_vs_gpt52": {
+      "agreement_pct": 0.8904,
+      "cohens_kappa": 0.7348,
+      "interpretation": "Substantial agreement (Landis & Koch 1977)",
+      "disagreements": 16,
+      "claude1_gpt0": 14,
+      "claude0_gpt1": 2,
+      "on_disagreements": "GPT-5.2 correct in 9/16, Claude correct in 7/16"
+    }
+  },
+  "informational_sludge": {
+    "test_set": "informational_test_ids.json",
+    "n_samples": 146,
+    "n_positive": 24,
+    "n_negative": 122,
+    "roberta_baseline": {
+      "mcc": 0.6206,
+      "f1": 0.667,
+      "precision": 0.778,
+      "recall": 0.583,
+      "accuracy": 0.904,
+      "tp": 14, "tn": 118, "fp": 4, "fn": 10
+    },
+    "claude": {
+      "mcc": 0.5458,
+      "f1": 0.6027,
+      "precision": 0.4490,
+      "recall": 0.9167,
+      "accuracy": 0.8014,
+      "tp": 22, "tn": 95, "fp": 27, "fn": 2,
+      "gap_from_roberta_mcc": -0.0748
+    },
+    "gpt52": {
+      "mcc": 0.7056,
+      "f1": 0.7547,
+      "precision": 0.6897,
+      "recall": 0.8333,
+      "accuracy": 0.9110,
+      "tp": 20, "tn": 113, "fp": 9, "fn": 4,
+      "gap_from_roberta_mcc": 0.0850
+    },
+    "irr_claude_vs_gpt52": {
+      "agreement_pct": 0.8493,
+      "cohens_kappa": 0.6242,
+      "interpretation": "Substantial agreement (Landis & Koch 1977)",
+      "disagreements": 22,
+      "claude1_gpt0": 21,
+      "claude0_gpt1": 1
+    }
+  }
+}
