@@ -234,10 +234,7 @@ print(process_clf(complaint))   # LABEL_1 = sludge present, LABEL_0 = absent
 
 ## Codebook
 
-The annotation codebook defining process and informational sludge is provided in the supplementary materials of the paper. Brief definitions:
-
-- **Process Sludge**: The company or agency imposed unnecessary procedural friction — e.g., requiring documents already provided, demanding steps with no clear purpose, creating loops or delays through bureaucratic processes.
-- **Informational Sludge**: The company withheld, obscured, or provided inadequate information — e.g., not explaining why a claim was denied, providing contradictory information, failing to disclose required information.
+The annotation codebook defining process and informational sludge is provided in the supplementary materials of the paper.
 
 ---
 
