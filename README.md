@@ -234,7 +234,10 @@ print(process_clf(complaint))   # LABEL_1 = sludge present, LABEL_0 = absent
 
 ## Codebook
 
-The annotation codebook defining process and informational sludge is provided in the supplementary materials of the paper.
+The annotation codebook defining process and informational sludge is provided in the supplementary materials of the paper. Brief definitions:
+
+- **Process Sludge**: Barriers faced when trying to DO something or GET HELP doing it. This includes both procedural steps AND human interactions needed to complete tasks and achieve goals.
+- **Informational Sludge**: Barriers when trying to FIND, ACCESS or UNDERSTAND key information about the product, service, or process.
 
 ---
 
