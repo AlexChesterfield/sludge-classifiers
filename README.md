@@ -2,7 +2,7 @@
 
 This repository contains the code and annotated data accompanying the paper:
 
-> **Chesterfield, A., Gillespie, A., Goddard, A. and Krpan, D. (2026). Feeling the Friction: Developing and validating text classifiers for sludge in consumer complaints.** *(manuscript in preperation)*
+> **Chesterfield, A., Gillespie, A., Goddard, A. and Krpan, D. (2026). Feeling the Friction: Developing and validating text classifiers for sludge in consumer complaints.** *(https://www.cambridge.org/core/journals/behavioural-public-policy/article/feeling-the-friction-developing-and-validating-text-classifiers-for-sludge-in-consumer-complaints/ADEA248B0A986A58BC46E6A00CDE5B13)*
 
 It supports two classifiers for detecting *sludge* in consumer financial complaints:
 - **Process Sludge**: complaints describing barriers when trying to do something or get help doing it (e.g., procedural steps and human interactions needed to complete tasks and achieve goals)
