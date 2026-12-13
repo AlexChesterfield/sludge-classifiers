@@ -36,7 +36,13 @@ file used to train and evaluate the published models.
 | Corrected the script name in the usage lines of `llm_final_evaluation.py`. | It named `final_evaluation.py`, which does not exist in this repository. |
 | `.gitignore`: model weights (`*.safetensors`, `*.bin`, `*.pt`, …), `final_model/` and `checkpoint-*/` folders, and the notebooks' `*_output/` folders are now ignored in every folder. | The old rule only covered a `results/` folder at the repository root, not where the scripts actually save weights. |
 
-### Documentation (`README.md`)
+### Documentation
+
+`llm_classifier/prompts/README.md`:
+
+- Corrected the dates. It said both models were "accessed in January 2026". It now says: prompt development in January 2026; final evaluation runs on 20 February 2026 (confirmed against API usage records). The reproducibility note in the same file now matches.
+
+`README.md`:
 
 - Added the journal, DOI and a BibTeX entry.
 - The data is described as a random sample across all CFPB product categories (it previously said "debt collection").

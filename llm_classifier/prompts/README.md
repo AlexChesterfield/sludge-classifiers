@@ -14,7 +14,7 @@ The paper names the Claude model as "Claude Sonnet 4.5". The model actually used
 was Claude Sonnet 4 (`claude-sonnet-4-20250514`), which has since been retired by
 Anthropic.
 
-Both models were accessed in January 2026.
+Prompt development in January 2026; final evaluation runs on 20 February 2026 (confirmed against API usage records).
 
 ## API settings
 
@@ -52,7 +52,8 @@ evaluation run).
 
 LLM providers periodically update their models, which can alter classification
 behaviour even when the prompt is unchanged. The results reported in the paper
-reflect the specific model versions listed above, accessed in January 2026.
+reflect the specific model versions listed above, as used in the final evaluation
+runs on 20 February 2026.
 Re-running with later model versions may produce marginally different outputs.
 The fine-tuned RoBERTa classifiers are fully reproducible and do not have this
 limitation.
