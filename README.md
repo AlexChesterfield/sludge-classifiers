@@ -300,7 +300,7 @@ Behavioural Public Policy. https://doi.org/10.1017/bpp.2026.10053
 
 ```bibtex
 @article{chesterfield2026sludge,
-  author  = {Chesterfield, Alexandra and Gillespie, Alex and Goddard, Alex and Krpan, Dario},
+  author  = {Chesterfield, Alexandra and Gillespie, Alex and Goddard, Alexander and Krpan, Dario},
   title   = {Feeling the Friction: Developing and validating text classifiers for sludge in consumer complaints},
   journal = {Behavioural Public Policy},
   year    = {2026},
