@@ -170,7 +170,6 @@ training_args = TrainingArguments(
     per_device_eval_batch_size=BATCH_SIZE,
     learning_rate=LEARNING_RATE,
     weight_decay=0.01,
-    warmup_ratio=0.1,
     eval_strategy="no",  # NO evaluation during training
     save_strategy="epoch",  # Save at each epoch
     save_total_limit=1,  # Keep only the last checkpoint
