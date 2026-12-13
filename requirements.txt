@@ -6,7 +6,7 @@
 #
 # Two separate workflows are included:
 #   roberta_classifier/ — fine-tuning RoBERTa (needs torch, transformers, datasets)
-#   llm_classifier/     — LLM zero-shot evaluation (needs anthropic, openai)
+#   llm_classifier/     — LLM few-shot evaluation (needs anthropic, openai)
 #
 # If you only need one workflow, install the relevant subset.
 

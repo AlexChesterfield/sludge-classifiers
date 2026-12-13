@@ -2,7 +2,7 @@
 compute_bootstrap_ci.py
 =======================
 Computes 95% stratified percentile bootstrap confidence intervals for the
-zero-shot LLM classifiers (Claude Sonnet 4 and GPT-5.2) on both sludge tasks.
+few-shot LLM classifiers (Claude Sonnet 4 and GPT-5.2) on both sludge tasks.
 
 Also produces a head-to-head comparison table against the RoBERTa baseline by
 reading RoBERTa CIs from ../roberta_classifier/results/bootstrap_confidence_intervals.json.
