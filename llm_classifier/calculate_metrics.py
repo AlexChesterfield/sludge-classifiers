@@ -4,10 +4,17 @@ LLM Sludge Classifier: Metrics Calculation
 Calculate classification metrics (MCC, F1, Precision, Recall) for LLM predictions
 (Claude Sonnet 4 and GPT-5.2) and compare to the RoBERTa final test results.
 
-Usage:
+By default this reads the published per-complaint predictions included in the
+repository (results/process_sludge_predictions.csv and
+results/informational_sludge_predictions.csv), so no API calls are needed.
+Use --source json to read instead the {model}_{task}_predictions.json files
+written by a fresh run of llm_final_evaluation.py.
+
+Usage (from any folder):
     python calculate_metrics.py
     python calculate_metrics.py --model claude
     python calculate_metrics.py --classifier process
+    python calculate_metrics.py --source json
 
 Author: Alexandra Chesterfield
 Date: 2026-01-28
@@ -65,6 +72,32 @@ def load_ground_truth(project_root: Path, classifier_type: str = "process") -> p
     df_test = df[df[split_col] == "test"][["process_sludge", "informational_sludge"]].copy()
 
     return df_test
+
+
+def load_published_predictions(project_root: Path, classifier_type: str = "process") -> pd.DataFrame:
+    """
+    Load the published per-complaint predictions for one task.
+
+    results/{task}_sludge_predictions.csv has one row per held-out test complaint.
+    Its first column is the complaint's row number in
+    data/cfpb_sludge_annotated_971.csv; the other columns include the true label
+    ({task}_sludge) and each model's prediction (claude_pred, gpt52_pred).
+
+    Raises ValueError if the rows or true labels do not match the test set in
+    the data file.
+    """
+    path = project_root / "results" / f"{classifier_type}_sludge_predictions.csv"
+    df_pred = pd.read_csv(path, index_col=0)
+
+    df_truth = load_ground_truth(project_root, classifier_type=classifier_type)
+    label_col = f"{classifier_type}_sludge"
+    same_rows = list(df_pred.index) == list(df_truth.index)
+    if not same_rows or not (df_pred[label_col].values == df_truth[label_col].values).all():
+        raise ValueError(
+            f"{path.name} does not match the {classifier_type} test set in "
+            f"data/cfpb_sludge_annotated_971.csv"
+        )
+    return df_pred
 
 
 def load_predictions(predictions_file: Path) -> Dict:
@@ -182,6 +215,9 @@ def main():
                        help="Which model's predictions to evaluate (claude=Claude Sonnet 4, gpt52=GPT-5.2)")
     parser.add_argument("--classifier", choices=["process", "informational", "both"], default="both",
                        help="Which classifier to evaluate")
+    parser.add_argument("--source", choices=["csv", "json"], default="csv",
+                       help="csv (default): the published predictions in results/*_sludge_predictions.csv; "
+                            "json: files written by a fresh run of llm_final_evaluation.py")
 
     args = parser.parse_args()
 
@@ -205,20 +241,26 @@ def main():
         all_results[model_name] = {}
 
         for classifier_type in classifiers:
-            # Load the correct ground truth for this classifier type
-            df_ground_truth = load_ground_truth(project_root, classifier_type=classifier_type)
-            # Load predictions
-            predictions_file = results_dir / f"{model_name}_{classifier_type}_predictions.json"
+            if args.source == "csv":
+                # Published predictions (true labels checked against the data file)
+                df_pred = load_published_predictions(project_root, classifier_type=classifier_type)
+                y_true = df_pred[f"{classifier_type}_sludge"].values
+                y_pred = df_pred[f"{model_name}_pred"].values
+            else:
+                # Load the correct ground truth for this classifier type
+                df_ground_truth = load_ground_truth(project_root, classifier_type=classifier_type)
+                # Load predictions from a fresh run of llm_final_evaluation.py
+                predictions_file = results_dir / f"{model_name}_{classifier_type}_predictions.json"
 
-            if not predictions_file.exists():
-                print(f"\n⚠ Warning: Predictions file not found: {predictions_file}")
-                continue
+                if not predictions_file.exists():
+                    print(f"\n⚠ Warning: Predictions file not found: {predictions_file}")
+                    continue
 
-            predictions_data = load_predictions(predictions_file)
+                predictions_data = load_predictions(predictions_file)
 
-            # Extract predictions and match with ground truth
-            y_true = df_ground_truth[f"{classifier_type}_sludge"].values
-            y_pred = np.array([p["prediction"] for p in predictions_data["predictions"]])
+                # Extract predictions and match with ground truth
+                y_true = df_ground_truth[f"{classifier_type}_sludge"].values
+                y_pred = np.array([p["prediction"] for p in predictions_data["predictions"]])
 
             # Calculate metrics
             metrics = calculate_metrics(y_true, y_pred)

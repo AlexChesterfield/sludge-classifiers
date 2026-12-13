@@ -7,9 +7,16 @@ with two raters these statistics are numerically very close; both are included b
 the paper reports α (consistent with its use for human IRR) while κ is the more
 common choice in classification literature.
 
-Usage:
+By default this reads the published per-complaint predictions included in the
+repository (results/process_sludge_predictions.csv and
+results/informational_sludge_predictions.csv), so no API calls are needed.
+Use --source json to read instead the {model}_{task}_predictions.json files
+written by a fresh run of llm_final_evaluation.py.
+
+Usage (from any folder):
     python calculate_irr.py
     python calculate_irr.py --classifier process
+    python calculate_irr.py --source json
 
 Author: Alexandra Chesterfield
 Date: 2026-01-28
@@ -22,6 +29,8 @@ import argparse
 from pathlib import Path
 from sklearn.metrics import cohen_kappa_score, confusion_matrix
 from typing import Dict, List, Tuple
+
+from calculate_metrics import load_published_predictions
 
 
 # ---------------------------------------------------------------------------
@@ -305,6 +314,9 @@ def main():
     )
     parser.add_argument("--classifier", choices=["process", "informational", "both"],
                         default="both", help="Which classifier to analyse")
+    parser.add_argument("--source", choices=["csv", "json"], default="csv",
+                        help="csv (default): the published predictions in results/*_sludge_predictions.csv; "
+                             "json: files written by a fresh run of llm_final_evaluation.py")
     args = parser.parse_args()
 
     project_root = Path(__file__).parent.resolve()
@@ -328,20 +340,27 @@ def main():
     all_results = {}
 
     for classifier_type in classifiers:
-        split_col = f"{classifier_type}_split"
-        df_test = df_full[df_full[split_col] == "test"].copy()
+        if args.source == "csv":
+            # Published predictions (true labels checked against the data file)
+            df_pred = load_published_predictions(project_root, classifier_type=classifier_type)
+            claude_pred   = df_pred["claude_pred"].values
+            gpt52_pred    = df_pred["gpt52_pred"].values
+            ground_truth  = df_pred[f"{classifier_type}_sludge"].values
+        else:
+            split_col = f"{classifier_type}_split"
+            df_test = df_full[df_full[split_col] == "test"].copy()
 
-        claude_file = results_dir / f"claude_{classifier_type}_predictions.json"
-        gpt52_file  = results_dir / f"gpt52_{classifier_type}_predictions.json"
+            claude_file = results_dir / f"claude_{classifier_type}_predictions.json"
+            gpt52_file  = results_dir / f"gpt52_{classifier_type}_predictions.json"
 
-        if not claude_file.exists() or not gpt52_file.exists():
-            print(f"\n⚠ Warning: Predictions not found for {classifier_type}. "
-                  f"Run llm_final_evaluation.py first.")
-            continue
+            if not claude_file.exists() or not gpt52_file.exists():
+                print(f"\n⚠ Warning: Predictions not found for {classifier_type}. "
+                      f"Run llm_final_evaluation.py first.")
+                continue
 
-        claude_pred   = load_predictions(claude_file)
-        gpt52_pred    = load_predictions(gpt52_file)
-        ground_truth  = df_test[f"{classifier_type}_sludge"].values
+            claude_pred   = load_predictions(claude_file)
+            gpt52_pred    = load_predictions(gpt52_file)
+            ground_truth  = df_test[f"{classifier_type}_sludge"].values
 
         irr_metrics = calculate_irr(claude_pred, gpt52_pred)
         print_irr_table(classifier_type, irr_metrics)
