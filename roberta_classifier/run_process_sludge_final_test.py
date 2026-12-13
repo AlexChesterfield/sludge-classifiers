@@ -41,12 +41,14 @@ from datetime import datetime
 from pathlib import Path
 
 # Configuration
-DATA_PATH = '../data/cfpb_sludge_annotated_971.csv'
-TRAIN_IDS_PATH = 'splits/process_train_pool_ids.json'
-TEST_IDS_PATH = 'splits/process_test_ids.json'
+# Paths are relative to this script, so it can be run from any folder.
+SCRIPT_DIR = Path(__file__).resolve().parent
+DATA_PATH = SCRIPT_DIR.parent / 'data' / 'cfpb_sludge_annotated_971.csv'
+TRAIN_IDS_PATH = SCRIPT_DIR / 'splits' / 'process_train_pool_ids.json'
+TEST_IDS_PATH = SCRIPT_DIR / 'splits' / 'process_test_ids.json'
 LABEL_COL = 'Process sludge (1 or 0)'
 TEXT_COL = 'Consumer complaint narrative'
-OUTPUT_DIR = 'results/process_sludge_final_evaluation'
+OUTPUT_DIR = SCRIPT_DIR / 'results' / 'process_sludge_final_evaluation'
 
 # Baseline configuration
 MODEL_NAME = 'roberta-base'
@@ -164,7 +166,7 @@ print(f"✓ Loaded {MODEL_NAME}")
 
 # Training arguments - NO VALIDATION DURING TRAINING
 training_args = TrainingArguments(
-    output_dir=OUTPUT_DIR,
+    output_dir=str(OUTPUT_DIR),
     num_train_epochs=NUM_EPOCHS,
     per_device_train_batch_size=BATCH_SIZE,
     per_device_eval_batch_size=BATCH_SIZE,
