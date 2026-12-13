@@ -7,6 +7,21 @@ complaints.* Behavioural Public Policy. https://doi.org/10.1017/bpp.2026.10053
 The repository exactly as published is tagged
 [`v1.0.0`](https://github.com/AlexChesterfield/sludge-classifiers/tree/v1.0.0).
 
+## v1.1.1: citation fix and Hugging Face model cards (2026-12-13)
+
+**Neither change affects a reported result.**
+
+- `README.md`: in the BibTeX entry, the author name "Goddard, Alex" is corrected to "Goddard, Alexander", to match the paper.
+- Both Hugging Face model cards were updated on 2026-12-13
+  ([sludge-process-roberta](https://huggingface.co/AlexChesterfield/sludge-process-roberta),
+  [sludge-informational-roberta](https://huggingface.co/AlexChesterfield/sludge-informational-roberta)):
+  - added the journal and DOI to the citation (and corrected the author name as above);
+  - added `truncation=True, max_length=512` to the usage example;
+  - corrected the training details: the cards had listed a warmup ratio of 0.1, but the models were trained without learning-rate warmup;
+  - stated the output labels (`LABEL_1` = sludge present, `LABEL_0` = sludge absent).
+
+  **The model weights are unchanged.** For each model, `model.safetensors` has the same SHA-256 before and after the update; only `README.md` changed.
+
 ## v1.1.0: corrections after publication (2026-12-13)
 
 These changes fix errors that stopped the code from running and correct documentation that
