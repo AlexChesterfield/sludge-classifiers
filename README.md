@@ -2,7 +2,7 @@
 
 This repository contains the code and annotated data accompanying the paper:
 
-> **Chesterfield, A., Gillespie, A., Goddard, A. and Krpan, D. (2026). Feeling the Friction: Developing and validating text classifiers for sludge in consumer complaints.** *(https://www.cambridge.org/core/journals/behavioural-public-policy/article/feeling-the-friction-developing-and-validating-text-classifiers-for-sludge-in-consumer-complaints/ADEA248B0A986A58BC46E6A00CDE5B13)*
+> **Chesterfield, A., Gillespie, A., Goddard, A. and Krpan, D. (2026). Feeling the Friction: Developing and validating text classifiers for sludge in consumer complaints.** *Behavioural Public Policy.* https://doi.org/10.1017/bpp.2026.10053
 
 It supports two classifiers for detecting *sludge* in consumer financial complaints:
 - **Process Sludge**: complaints describing barriers when trying to do something or get help doing it (e.g., procedural steps and human interactions needed to complete tasks and achieve goals)
@@ -10,18 +10,30 @@ It supports two classifiers for detecting *sludge* in consumer financial complai
 
 Both classifiers were evaluated using:
 1. **RoBERTa-base** fine-tuned on 825 annotated complaints
-2. **Few-shot LLM classification** using Claude Sonnet 4.5 and GPT-5.2
+2. **Few-shot LLM classification** using Claude Sonnet 4 and GPT-5.2
+
+> **Note on the Claude model.** The paper names the Claude model as "Claude Sonnet 4.5".
+> The model actually used was **Claude Sonnet 4** (API model ID `claude-sonnet-4-20250514`),
+> which has since been retired. The reported results are the predictions this model
+> produced; they are included in `llm_classifier/results/`.
+
+**Changes since publication:** the code and data were corrected after the paper was
+published. None of the corrections changes a reported result. See
+[CHANGELOG.md](CHANGELOG.md) for each fix and why it was made. The repository exactly
+as published is tagged [`v1.0.0`](https://github.com/AlexChesterfield/sludge-classifiers/tree/v1.0.0).
 
 ---
 
 ## Repository Structure
 
 ```
-Sludge_Classifiers_Public/
+sludge-classifiers/
+├── CHANGELOG.md                            # Corrections made after publication
+├── requirements.txt
 ├── data/
 │   └── cfpb_sludge_annotated_971.csv       # Annotated CFPB complaints (n=971)
 ├── roberta_classifier/
-│   ├── run_process_sludge_final_test.py    # Train & evaluate on held-out test set
+│   ├── run_process_sludge_final_test.py    # How the published model was trained & tested
 │   ├── run_informational_sludge_final_test.py
 │   ├── process_sludge_grid_search.ipynb    # Hyperparameter search notebook
 │   ├── informational_sludge_grid_search.ipynb
@@ -55,7 +67,9 @@ Sludge_Classifiers_Public/
 
 ## Dataset
 
-`data/cfpb_sludge_annotated_971.csv` contains 971 deduplicated CFPB consumer complaints (debt collection category) with manual sludge annotations.
+`data/cfpb_sludge_annotated_971.csv` contains 971 deduplicated CFPB consumer complaints, a random sample drawn across all product categories, with manual sludge annotations.
+
+All label columns are 0/1 with no missing values (0 = no sludge, 1 = sludge present).
 
 **Columns:**
 
@@ -86,7 +100,7 @@ If you just want the reported results, see:
 
 ### Summary of Results (MCC, 95% CI)
 
-| Task | RoBERTa-base | GPT-5.2 | Claude Sonnet 4.5 |
+| Task | RoBERTa-base | GPT-5.2 | Claude Sonnet 4 |
 |------|-------------|---------|------------------|
 | Process Sludge | 0.795 [0.693, 0.882] | 0.796 [0.698, 0.889] | 0.766 [0.648, 0.874] |
 | Informational Sludge | 0.621 [0.433, 0.789] | 0.706 [0.552, 0.850] | 0.546 [0.433, 0.654] |
@@ -104,6 +118,13 @@ The fine-tuned RoBERTa classifiers are published on Hugging Face and can be load
 
 ## Re-running the RoBERTa Classifier
 
+> **Please note:** the two `run_*_final_test.py` scripts document exactly how the published
+> models were trained and tested. They are provided for transparency, not as a supported
+> training tool. To *use* the classifiers, load the published weights from Hugging Face
+> (see [Applying to Your Own Data](#applying-to-your-own-data)). Retraining with the same
+> settings may not reproduce the published weights or numbers exactly on different hardware
+> or library versions; the published results are in `roberta_classifier/results/`.
+
 ### Requirements
 
 ```bash
@@ -114,7 +135,7 @@ Tested with Python 3.10+, PyTorch 2.x. Uses MPS (Apple Silicon GPU) if available
 
 ### Run the final evaluation
 
-Run from the **repository root** (`Sludge_Classifiers_Public/`):
+The scripts can be run from any folder. For example, from the repository root:
 
 ```bash
 # Process sludge
@@ -125,9 +146,11 @@ python roberta_classifier/run_informational_sludge_final_test.py
 ```
 
 Each script:
-1. Trains RoBERTa-base on the 825-sample train pool (balanced class weights, 4 epochs, lr=2e-5)
+1. Trains RoBERTa-base on the 825-sample train pool (balanced class weights, 4 epochs, lr=2e-5,
+   batch size 8, weight decay 0.01, no learning-rate warmup, max length 512 tokens, seed 42)
 2. Evaluates **once** on the 146-sample held-out test set
-3. Saves results and model weights to `results/`
+3. Saves results, per-complaint predictions and model weights to
+   `roberta_classifier/results/<task>_final_evaluation/` (model weights are excluded from git)
 
 **To prevent your Mac from sleeping during training:**
 ```bash
@@ -136,7 +159,8 @@ caffeinate -dims python roberta_classifier/run_process_sludge_final_test.py
 
 ### Re-run the hyperparameter search (optional)
 
-Open the grid search notebooks in Jupyter:
+Open the grid search notebooks in Jupyter (they read files relative to the
+`roberta_classifier/` folder, which is Jupyter's default working folder for a notebook):
 
 ```bash
 jupyter notebook roberta_classifier/process_sludge_grid_search.ipynb
@@ -149,7 +173,38 @@ These notebooks search over learning rate, batch size, epochs, and weight decay 
 
 ## Re-running the LLM Classifier
 
-### Requirements
+### Recompute the reported LLM results (no API keys needed)
+
+The per-complaint predictions behind the reported LLM results are included in
+`llm_classifier/results/process_sludge_predictions.csv` and
+`llm_classifier/results/informational_sludge_predictions.csv`. The scripts below read these
+files and can be run from any folder. For example, from the repository root:
+
+```bash
+pip install pandas numpy scikit-learn
+
+# Classification metrics (MCC, F1, Precision, Recall, confusion matrices)
+python llm_classifier/calculate_metrics.py
+
+# Inter-rater reliability between Claude and GPT-5.2 (Cohen's kappa, Krippendorff's alpha)
+python llm_classifier/calculate_irr.py
+
+# Bootstrap CIs (run the RoBERTa script first; the LLM script uses its output)
+python roberta_classifier/compute_bootstrap_ci.py
+python llm_classifier/compute_bootstrap_ci.py
+```
+
+These write their outputs (`metrics_summary.json`, `irr_analysis.json`,
+`bootstrap_confidence_intervals.json`, `CONFIDENCE_INTERVALS_REPORT.md`) to the `results/`
+folder next to each script.
+
+### Query the LLMs again (optional)
+
+> **The Claude model used in the paper, Claude Sonnet 4 (`claude-sonnet-4-20250514`), has been
+> retired**, so `--model claude` will no longer run as published. GPT-5.2 outputs may also
+> differ from the published ones if the provider has updated the model. To try the prompts
+> with a current model, change `model_id` in `llm_classifier/llm_final_evaluation.py`; the
+> results will not be the published ones.
 
 ```bash
 pip install anthropic openai pandas python-dotenv
@@ -168,35 +223,22 @@ ANTHROPIC_API_KEY=your-key-here
 OPENAI_API_KEY=your-key-here
 ```
 
-### Run the evaluation
-
-Run from the `llm_classifier/` directory:
+Then, from any folder:
 
 ```bash
-cd llm_classifier
-
 # Both models, both classifiers (~584 API calls total)
-python llm_final_evaluation.py --model both --classifier both
+python llm_classifier/llm_final_evaluation.py --model both --classifier both
 
 # Single model/classifier
-python llm_final_evaluation.py --model claude --classifier process
-python llm_final_evaluation.py --model gpt52 --classifier informational
+python llm_classifier/llm_final_evaluation.py --model gpt52 --classifier informational
 ```
 
-Predictions are saved to `results/` as `{model}_{classifier}_predictions.json`.
-
-### Compute metrics and CIs
+New predictions are saved to `llm_classifier/results/` as `{model}_{classifier}_predictions.json`.
+To compute metrics from these instead of the published predictions, add `--source json`:
 
 ```bash
-# Compute classification metrics (MCC, F1, Precision, Recall)
-python calculate_metrics.py
-
-# Compute inter-rater reliability between Claude and GPT
-python calculate_irr.py
-
-# Compute bootstrap CIs (run roberta bootstrap CI script first)
-cd ../roberta_classifier && python compute_bootstrap_ci.py
-cd ../llm_classifier && python compute_bootstrap_ci.py
+python llm_classifier/calculate_metrics.py --source json
+python llm_classifier/calculate_irr.py --source json
 ```
 
 ---
@@ -207,11 +249,12 @@ To classify your own CFPB complaints (or similar consumer complaint text):
 
 **Option A — LLM (no training required):**
 1. Format your complaints as a CSV with a text column
-2. Modify `llm_classifier/llm_final_evaluation.py` to load your CSV
+2. Modify `llm_classifier/llm_final_evaluation.py` to load your CSV, and set `model_id` to a
+   model that is currently available (the Claude model used in the paper has been retired)
 3. The prompts in `llm_classifier/prompts/` can be used as-is
 
 **Option B — RoBERTa (fine-tuned, better performance):**
-1. Load the published model weights directly from Hugging Face — no training required:
+Load the published model weights directly from Hugging Face — no training required:
 
 ```python
 from transformers import pipeline
@@ -225,10 +268,14 @@ info_clf = pipeline("text-classification",
                     model="AlexChesterfield/sludge-informational-roberta")
 
 complaint = "I called five times and was transferred each time with no resolution."
-print(process_clf(complaint))   # LABEL_1 = sludge present, LABEL_0 = absent
-```
 
-2. To retrain from scratch on your own annotated data, use `roberta_classifier/run_process_sludge_final_test.py` (modify paths accordingly).
+# truncation=True, max_length=512 is needed for complaints longer than 512 tokens
+# (RoBERTa's limit); without it, long complaints raise an error. The published
+# results were produced with the same 512-token truncation.
+print(process_clf(complaint, truncation=True, max_length=512))
+print(info_clf(complaint, truncation=True, max_length=512))
+# LABEL_1 = sludge present, LABEL_0 = sludge absent
+```
 
 ---
 
@@ -248,7 +295,17 @@ If you use this code or data, please cite:
 ```
 Chesterfield, A., Gillespie, A., Goddard, A. and Krpan, D. (2026). Feeling the Friction:
 Developing and validating text classifiers for sludge in consumer complaints.
-Manuscript under review. Journal and DOI to be added on publication.
+Behavioural Public Policy. https://doi.org/10.1017/bpp.2026.10053
+```
+
+```bibtex
+@article{chesterfield2026feeling,
+  author  = {Chesterfield, A. and Gillespie, A. and Goddard, A. and Krpan, D.},
+  title   = {Feeling the Friction: Developing and validating text classifiers for sludge in consumer complaints},
+  journal = {Behavioural Public Policy},
+  year    = {2026},
+  doi     = {10.1017/bpp.2026.10053}
+}
 ```
 
 ---
