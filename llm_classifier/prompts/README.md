@@ -7,8 +7,12 @@ sludge in consumer complaint narratives.
 
 | Model | Provider | API model ID | Used for |
 |-------|----------|-------------|----------|
-| Claude Sonnet 4.5 | Anthropic | `claude-sonnet-4-5` | Process & informational sludge |
+| Claude Sonnet 4 | Anthropic | `claude-sonnet-4-20250514` | Process & informational sludge |
 | GPT-5.2 | OpenAI | `gpt-5.2` | Process & informational sludge (convergent validation) |
+
+The paper names the Claude model as "Claude Sonnet 4.5". The model actually used
+was Claude Sonnet 4 (`claude-sonnet-4-20250514`), which has since been retired by
+Anthropic.
 
 Both models were accessed in January 2026.
 

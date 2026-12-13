@@ -2,7 +2,7 @@
 compute_bootstrap_ci.py
 =======================
 Computes 95% stratified percentile bootstrap confidence intervals for the
-zero-shot LLM classifiers (Claude Sonnet 4.5 and GPT-5.2) on both sludge tasks.
+zero-shot LLM classifiers (Claude Sonnet 4 and GPT-5.2) on both sludge tasks.
 
 Also produces a head-to-head comparison table against the RoBERTa baseline by
 reading RoBERTa CIs from ../roberta_classifier/results/bootstrap_confidence_intervals.json.
@@ -339,16 +339,16 @@ Data:   CORRECTED predictions (informational task re-run on correct test IDs, Fe
 |--------------------|-------------------------------|
 | RoBERTa (baseline) | {rob_info_mcc_str}            |
 | GPT-5.2            | {fmt(ci["gpt52_informational"], "mcc")} |
-| Claude Sonnet 4.5  | {fmt(ci["claude_informational"], "mcc")} |
+| Claude Sonnet 4    | {fmt(ci["claude_informational"], "mcc")} |
 
 **CI Overlap (MCC):**
 - RoBERTa vs GPT-5.2:      {ov_rob_gpt_info}
-- RoBERTa vs Claude S4.5:  {ov_rob_cla_info}
-- GPT-5.2 vs Claude S4.5:  {ov_gpt_cla_info}
+- RoBERTa vs Claude S4:    {ov_rob_cla_info}
+- GPT-5.2 vs Claude S4:    {ov_gpt_cla_info}
 
 ### All Metrics — Informational Sludge
 
-| Metric    | RoBERTa baseline               | GPT-5.2                        | Claude Sonnet 4.5              |
+| Metric    | RoBERTa baseline               | GPT-5.2                        | Claude Sonnet 4                |
 |-----------|-------------------------------|-------------------------------|-------------------------------|
 {full_row(rob_info, "gpt52_informational", "claude_informational", "mcc")}
 {full_row(rob_info, "gpt52_informational", "claude_informational", "f1")}
@@ -366,16 +366,16 @@ Data:   CORRECTED predictions (informational task re-run on correct test IDs, Fe
 |--------------------|-------------------------------|
 | RoBERTa (baseline) | {rob_proc_mcc_str}            |
 | GPT-5.2            | {fmt(ci["gpt52_process"], "mcc")} |
-| Claude Sonnet 4.5  | {fmt(ci["claude_process"], "mcc")} |
+| Claude Sonnet 4    | {fmt(ci["claude_process"], "mcc")} |
 
 **CI Overlap (MCC):**
 - RoBERTa vs GPT-5.2:      {ov_rob_gpt_proc}
-- RoBERTa vs Claude S4.5:  {ov_rob_cla_proc}
-- GPT-5.2 vs Claude S4.5:  {ov_gpt_cla_proc}
+- RoBERTa vs Claude S4:    {ov_rob_cla_proc}
+- GPT-5.2 vs Claude S4:    {ov_gpt_cla_proc}
 
 ### All Metrics — Process Sludge
 
-| Metric    | RoBERTa baseline               | GPT-5.2                        | Claude Sonnet 4.5              |
+| Metric    | RoBERTa baseline               | GPT-5.2                        | Claude Sonnet 4                |
 |-----------|-------------------------------|-------------------------------|-------------------------------|
 {full_row(rob_proc, "gpt52_process", "claude_process", "mcc")}
 {full_row(rob_proc, "gpt52_process", "claude_process", "f1")}
@@ -395,7 +395,7 @@ given the sample size.
 
 > "RoBERTa achieved MCC = {r_pe:.2f} (95% CI: {r_lo:.2f}–{r_hi:.2f}),
 > GPT-5.2 achieved MCC = {g_pe:.2f} (95% CI: {g_lo:.2f}–{g_hi:.2f}), and
-> Claude Sonnet 4.5 achieved MCC = {c_pe:.2f} (95% CI: {c_lo:.2f}–{c_hi:.2f}).
+> Claude Sonnet 4 achieved MCC = {c_pe:.2f} (95% CI: {c_lo:.2f}–{c_hi:.2f}).
 > Given the small number of positive cases (n={n_pos}/{n_tot}), confidence intervals
 > are wide and overlap across all three models; observed differences in point estimates
 > should therefore be interpreted cautiously and are not statistically distinguishable
@@ -405,7 +405,7 @@ given the sample size.
 
 > "RoBERTa achieved MCC = {rp_pe:.2f} (95% CI: {rp_lo:.2f}–{rp_hi:.2f}),
 > GPT-5.2 achieved MCC = {gp_pe:.2f} (95% CI: {gp_lo:.2f}–{gp_hi:.2f}), and
-> Claude Sonnet 4.5 achieved MCC = {cp_pe:.2f} (95% CI: {cp_lo:.2f}–{cp_hi:.2f}).
+> Claude Sonnet 4 achieved MCC = {cp_pe:.2f} (95% CI: {cp_lo:.2f}–{cp_hi:.2f}).
 > Although the process sludge task has more positive cases (n={n_pos_proc}/{n_tot_proc}) and
 > consequently narrower confidence intervals than the informational task,
 > the CIs still overlap across all three models; differences in point estimates

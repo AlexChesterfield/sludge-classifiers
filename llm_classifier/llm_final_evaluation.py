@@ -2,7 +2,11 @@
 LLM Sludge Classifier: Final Evaluation Script
 
 This script runs the final evaluation on the held-out test set (146 samples).
-Both Claude Sonnet 4.5 and GPT-5.2 classify all samples for inter-rater reliability analysis.
+Both Claude Sonnet 4 and GPT-5.2 classify all samples for inter-rater reliability analysis.
+
+Note: Claude Sonnet 4 (claude-sonnet-4-20250514) has been retired, so the
+Claude half of this script can no longer be re-run as published. The
+predictions it produced are in results/*_sludge_predictions.csv.
 
 Usage:
     python final_evaluation.py --model both --classifier both
@@ -34,13 +38,19 @@ class SludgeClassifier:
         Initialize classifier.
 
         Args:
-            model_name: Which LLM to use ("claude" for Claude Sonnet 4.5, "gpt52" for GPT-5.2)
+            model_name: Which LLM to use ("claude" for Claude Sonnet 4, "gpt52" for GPT-5.2)
         """
         self.model_name = model_name
 
         if model_name == "claude":
             self.client = Anthropic(api_key=os.environ.get("ANTHROPIC_API_KEY"))
-            self.model_id = "claude-sonnet-4-5"  # Claude Sonnet 4.5
+            # Claude Sonnet 4: the model that produced the published predictions.
+            # (The paper names it "Claude Sonnet 4.5"; the API model ID actually
+            # used was this one.) This model has since been retired by Anthropic,
+            # so this call will no longer succeed. The original predictions are
+            # saved in results/process_sludge_predictions.csv and
+            # results/informational_sludge_predictions.csv.
+            self.model_id = "claude-sonnet-4-20250514"
         elif model_name == "gpt52":
             self.client = OpenAI(api_key=os.environ.get("OPENAI_API_KEY"))
             self.model_id = "gpt-5.2"
@@ -206,7 +216,7 @@ def main():
 
     parser = argparse.ArgumentParser(description="Run final LLM evaluation on test set")
     parser.add_argument("--model", choices=["claude", "gpt52", "both"], default="both",
-                       help="Which model to use (claude=Claude Sonnet 4.5, gpt52=GPT-5.2)")
+                       help="Which model to use (claude=Claude Sonnet 4, gpt52=GPT-5.2)")
     parser.add_argument("--classifier", choices=["process", "informational", "both"], default="both",
                        help="Which classifier to run")
     parser.add_argument("--text-column", default="complaint_text",

@@ -1,7 +1,7 @@
 """
 LLM Sludge Classifier: Inter-Rater Reliability Analysis
 
-Calculate inter-rater reliability between Claude Sonnet 4.5 and GPT-5.2 predictions.
+Calculate inter-rater reliability between Claude Sonnet 4 and GPT-5.2 predictions.
 Both Cohen's kappa (κ) and Krippendorff's alpha (α) are reported. For binary data
 with two raters these statistics are numerically very close; both are included because
 the paper reports α (consistent with its use for human IRR) while κ is the more
@@ -97,10 +97,10 @@ def load_predictions(predictions_file: Path) -> np.ndarray:
 def calculate_irr(claude_predictions: np.ndarray,
                   gpt52_predictions: np.ndarray) -> Dict:
     """
-    Calculate inter-rater reliability metrics between Claude Sonnet 4.5 and GPT-5.2.
+    Calculate inter-rater reliability metrics between Claude Sonnet 4 and GPT-5.2.
 
     Args:
-        claude_predictions: Claude Sonnet 4.5 predictions
+        claude_predictions: Claude Sonnet 4 predictions
         gpt52_predictions:  GPT-5.2 predictions
 
     Returns:
@@ -175,7 +175,7 @@ def print_irr_table(classifier_type: str, metrics: Dict):
     """Print formatted IRR results."""
     print(f"\n{'=' * 80}")
     print(f"INTER-RATER RELIABILITY: {classifier_type.capitalize()} Sludge Classifier")
-    print(f"Claude Sonnet 4.5 vs GPT-5.2")
+    print(f"Claude Sonnet 4 vs GPT-5.2")
     print(f"{'=' * 80}")
 
     print(f"\nSample Info:")
@@ -205,11 +205,11 @@ def print_irr_table(classifier_type: str, metrics: Dict):
     print(f"  Claude=1, GPT-5.2=0: {metrics['claude_1_gpt52_0']}")
     print(f"  Claude=0, GPT-5.2=1: {metrics['claude_0_gpt52_1']}")
 
-    print(f"\nConfusion Matrix (Claude Sonnet 4.5 vs GPT-5.2):")
+    print(f"\nConfusion Matrix (Claude Sonnet 4 vs GPT-5.2):")
     print(f"                       GPT-5.2")
     print(f"                       0     1")
     cm = metrics['confusion_matrix']
-    print(f"  Claude Sonnet 4.5  0  {cm[0][0]:3d}  {cm[0][1]:3d}")
+    print(f"  Claude Sonnet 4    0  {cm[0][0]:3d}  {cm[0][1]:3d}")
     print(f"                     1  {cm[1][0]:3d}  {cm[1][1]:3d}")
 
     kappa = metrics['cohen_kappa']
@@ -232,7 +232,7 @@ def analyze_disagreements(claude_pred: np.ndarray,
     Analyse disagreement patterns to understand which model is more accurate.
 
     Args:
-        claude_pred:    Claude Sonnet 4.5 predictions
+        claude_pred:    Claude Sonnet 4 predictions
         gpt52_pred:     GPT-5.2 predictions
         ground_truth:   True labels
         classifier_type: Type of classifier
@@ -282,13 +282,13 @@ def print_disagreement_analysis(classifier_type: str, analysis: Dict):
         print(f"\nNo disagreements found — perfect agreement!")
         return
 
-    print(f"\nWhen Claude Sonnet 4.5 and GPT-5.2 disagree (n={analysis['n_disagreements']}):")
+    print(f"\nWhen Claude Sonnet 4 and GPT-5.2 disagree (n={analysis['n_disagreements']}):")
     print(f"  Claude was correct:    {analysis['claude_correct']} ({analysis['claude_correct_pct']:.1%})")
     print(f"  GPT-5.2 was correct:   {analysis['gpt52_correct']} ({analysis['gpt52_correct_pct']:.1%})")
     print(f"  Both were wrong:       {analysis['both_wrong']}")
 
     if analysis['claude_correct'] > analysis['gpt52_correct']:
-        print(f"\n  → Claude Sonnet 4.5 appears more accurate on disputed cases")
+        print(f"\n  → Claude Sonnet 4 appears more accurate on disputed cases")
     elif analysis['gpt52_correct'] > analysis['claude_correct']:
         print(f"\n  → GPT-5.2 appears more accurate on disputed cases")
     else:
@@ -301,7 +301,7 @@ def print_disagreement_analysis(classifier_type: str, analysis: Dict):
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Calculate inter-rater reliability between Claude Sonnet 4.5 and GPT-5.2"
+        description="Calculate inter-rater reliability between Claude Sonnet 4 and GPT-5.2"
     )
     parser.add_argument("--classifier", choices=["process", "informational", "both"],
                         default="both", help="Which classifier to analyse")
@@ -312,7 +312,7 @@ def main():
 
     print("=" * 80)
     print("LLM SLUDGE CLASSIFIER — INTER-RATER RELIABILITY ANALYSIS")
-    print("Claude Sonnet 4.5 vs GPT-5.2")
+    print("Claude Sonnet 4 vs GPT-5.2")
     print("=" * 80)
 
     classifiers = (["process", "informational"]

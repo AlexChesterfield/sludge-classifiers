@@ -2,7 +2,7 @@
 LLM Sludge Classifier: Metrics Calculation
 
 Calculate classification metrics (MCC, F1, Precision, Recall) for LLM predictions
-(Claude Sonnet 4.5 and GPT-5.2) and compare to the RoBERTa final test results.
+(Claude Sonnet 4 and GPT-5.2) and compare to the RoBERTa final test results.
 
 Usage:
     python calculate_metrics.py
@@ -179,7 +179,7 @@ def print_metrics_table(model_name: str,
 def main():
     parser = argparse.ArgumentParser(description="Calculate metrics for LLM predictions")
     parser.add_argument("--model", choices=["claude", "gpt52", "both"], default="both",
-                       help="Which model's predictions to evaluate (claude=Claude Sonnet 4.5, gpt52=GPT-5.2)")
+                       help="Which model's predictions to evaluate (claude=Claude Sonnet 4, gpt52=GPT-5.2)")
     parser.add_argument("--classifier", choices=["process", "informational", "both"], default="both",
                        help="Which classifier to evaluate")
 

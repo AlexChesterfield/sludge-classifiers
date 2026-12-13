@@ -248,7 +248,7 @@ Script: `compute_bootstrap_ci.py`
 
 ## Cross-reference
 
-For LLM classifier (Claude Sonnet 4.5 / GPT-5.2) CIs and head-to-head comparison tables, see:
+For LLM classifier (Claude Sonnet 4 / GPT-5.2) CIs and head-to-head comparison tables, see:
 
 - `../llm_classifier/compute_bootstrap_ci.py`  (script)
 - `../llm_classifier/results/bootstrap_confidence_intervals.json`
