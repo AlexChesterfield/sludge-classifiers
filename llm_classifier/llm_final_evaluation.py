@@ -9,9 +9,9 @@ Claude half of this script can no longer be re-run as published. The
 predictions it produced are in results/*_sludge_predictions.csv.
 
 Usage:
-    python final_evaluation.py --model both --classifier both
-    python final_evaluation.py --model claude --classifier process
-    python final_evaluation.py --model gpt52 --classifier informational
+    python llm_final_evaluation.py --model both --classifier both
+    python llm_final_evaluation.py --model claude --classifier process
+    python llm_final_evaluation.py --model gpt52 --classifier informational
 
 Author: Alexandra Chesterfield
 Date: 2026-01-28
