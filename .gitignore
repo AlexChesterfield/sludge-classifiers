@@ -30,8 +30,19 @@ env/
 .vscode/
 .idea/
 
-# Model weights (too large for git)
-results/*/final_model/
+# Model weights and training checkpoints (too large for git; the published
+# models are on Hugging Face). Applies in every folder.
+**/final_model/
+**/checkpoint-*/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.h5
+# Per-fold training folders written by the grid-search notebooks
+roberta_classifier/*_output/
 
 # Author-only upload utility (hardcoded local paths, not useful to others)
 upload_to_huggingface.py
