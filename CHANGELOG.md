@@ -50,6 +50,7 @@ file used to train and evaluate the published models.
 - Corrected the run instructions.
 - Stated that the RoBERTa training scripts document how the published models were made and are not a supported training tool.
 - Added a note that the paper names the Claude model as Sonnet 4.5 but it was Sonnet 4.
+- Display rounding fix in the results table: RoBERTa process sludge MCC is now shown as 0.796 instead of 0.795. The exact value is 0.79552 (`roberta_classifier/results/process_sludge_test_results.json`), which rounds to 0.796. The table had rounded it twice: first to 0.7955, then to 0.795. The underlying result is unchanged. All other numbers in the table were checked against unrounded values and were already correct.
 
 ### Deliberately left unchanged
 

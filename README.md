@@ -102,7 +102,7 @@ If you just want the reported results, see:
 
 | Task | RoBERTa-base | GPT-5.2 | Claude Sonnet 4 |
 |------|-------------|---------|------------------|
-| Process Sludge | 0.795 [0.693, 0.882] | 0.796 [0.698, 0.889] | 0.766 [0.648, 0.874] |
+| Process Sludge | 0.796 [0.693, 0.882] | 0.796 [0.698, 0.889] | 0.766 [0.648, 0.874] |
 | Informational Sludge | 0.621 [0.433, 0.789] | 0.706 [0.552, 0.850] | 0.546 [0.433, 0.654] |
 
 All CIs overlap across models; observed differences are within chance at this sample size.
